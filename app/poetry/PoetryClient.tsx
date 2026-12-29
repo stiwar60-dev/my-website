@@ -55,6 +55,7 @@ const CARD_DURATION = 1600; // ms each flashcard stays on screen
 // ------------------------------------------------------------------
 const POEM_SUMMARIES: Record<string, string> = {
   gross: "A vulnerability laid bare, where love defies the stars and finds a natural, albeit 'grossly' sweet, home in the heart of a friend. It explores the obscene beauty of being fully seen and chosen, even in one's most fragile states.",
+  humming: "A long meditation on strings, stained glass, and the fables we invent about other people—until the Mystery Scribe walks directly into the poem and forces both voices to confront whether any metaphor can ever hold a whole human being.",
 };
 
 // Roman numerals for the notebook identity
@@ -65,6 +66,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 // ------------------------------------------------------------------
 function PoemHoverPreview({ poem, active }: { poem: Poem; active: boolean }) {
   const isLovePoem = poem.slug === "gross";
+  const isHummingPoem = poem.slug === "humming";
   const summary = POEM_SUMMARIES[poem.slug] || poem.excerpt;
   
   return (
@@ -76,7 +78,13 @@ function PoemHoverPreview({ poem, active }: { poem: Poem; active: boolean }) {
             <p className="preview-text">{summary}</p>
             <div className="preview-footer">
               <span className="preview-emblem">{poem.coverEmblem}</span>
-              <span className="preview-theme-tag">{isLovePoem ? "A Love Poem" : "Verse"}</span>
+              <span className="preview-theme-tag">
+                {isLovePoem
+                  ? "A Love Poem"
+                  : isHummingPoem
+                    ? "Prism & Dialogue"
+                    : "Verse"}
+              </span>
             </div>
           </div>
           {isLovePoem && (

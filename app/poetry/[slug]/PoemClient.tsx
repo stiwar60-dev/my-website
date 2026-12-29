@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Poem } from "../../../lib/poetry";
+import HummingClient from "./HummingClient";
 import "../poetry.css";
 
 function countLines(poem: Poem): number {
@@ -42,6 +43,18 @@ const yesStates = [
 ];
 
 export default function PoemClient({
+  poem,
+}: {
+  poem: Poem;
+}) {
+  if (poem.slug === "humming") {
+    return <HummingClient poem={poem} />;
+  }
+
+  return <StandardPoemClient poem={poem} />;
+}
+
+function StandardPoemClient({
   poem,
 }: {
   poem: Poem;

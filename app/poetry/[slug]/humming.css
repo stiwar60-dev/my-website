@@ -1,0 +1,1939 @@
+/* ==================================================================
+   HUMMING — CATHEDRAL TWILIGHT, PRISM LIGHT & LIVING STRINGS
+   Scoped strictly to .poem-reader-humming so existing poems stay untouched.
+   ================================================================== */
+
+.poem-reader.poem-reader-humming {
+  --hum-bg: #0c0d13;
+  --hum-bg-deep: #08090e;
+  --hum-ink: #ebe4d6;
+  --hum-ink-soft: #b6ab97;
+  --hum-ink-faint: #7c7364;
+  --hum-scribe: #e6ca96;
+  --hum-scribe-line: rgba(230, 202, 150, 0.34);
+  --hum-gold: #d9b46e;
+  --hum-maroon: #b5545e;
+  --hum-blue: #6e9ed4;
+  --hum-green: #7ab396;
+  --hum-violet: #957ec9;
+
+  --wash-a: rgba(217, 180, 110, 0.12);
+  --wash-b: rgba(164, 68, 78, 0.1);
+  --beam-opacity: 0.45;
+  --string-boy-opacity: 0.32;
+  --string-scribe-opacity: 0;
+  --string-dash: none;
+  --knot-opacity: 0;
+  --dust-opacity: 0.55;
+  --storm: 0;
+  --storm-peak: 0;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--hum-bg);
+  color: var(--hum-ink);
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+/* ------------------------------------------------------------------
+   EVOLVING MOVEMENT & PRISM HUE STATES
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming.humming-mv-observation {
+  --wash-a: rgba(217, 180, 110, 0.11);
+  --wash-b: rgba(145, 68, 74, 0.08);
+  --string-boy-opacity: 0.34;
+  --string-scribe-opacity: 0;
+}
+
+.poem-reader-humming.humming-mv-stained-glass {
+  --wash-a: rgba(224, 178, 92, 0.16);
+  --wash-b: rgba(168, 62, 74, 0.15);
+  --beam-opacity: 0.72;
+  --string-boy-opacity: 0.42;
+  --string-scribe-opacity: 0;
+}
+
+.poem-reader-humming.humming-mv-other-strings {
+  --wash-a: rgba(106, 152, 206, 0.15);
+  --wash-b: rgba(204, 150, 96, 0.11);
+  --beam-opacity: 0.5;
+  --string-boy-opacity: 0.42;
+  --string-scribe-opacity: 0.34;
+  --knot-opacity: 0.62;
+}
+
+.poem-reader-humming.humming-mv-prism-marks.humming-hue-white {
+  --wash-a: rgba(235, 228, 214, 0.12);
+  --wash-b: rgba(160, 172, 198, 0.09);
+  --string-boy-opacity: 0.38;
+  --string-scribe-opacity: 0.12;
+}
+
+.poem-reader-humming.humming-mv-prism-marks.humming-hue-red {
+  --wash-a: rgba(196, 74, 82, 0.18);
+  --wash-b: rgba(217, 168, 96, 0.12);
+  --string-boy-opacity: 0.45;
+  --string-scribe-opacity: 0.22;
+}
+
+.poem-reader-humming.humming-mv-prism-marks.humming-hue-blue {
+  --wash-a: rgba(94, 146, 208, 0.17);
+  --wash-b: rgba(114, 102, 166, 0.11);
+  --string-boy-opacity: 0.38;
+  --string-scribe-opacity: 0.1;
+}
+
+.poem-reader-humming.humming-mv-prism-marks.humming-hue-marks {
+  --wash-a: rgba(116, 174, 144, 0.14);
+  --wash-b: rgba(176, 74, 92, 0.14);
+  --beam-opacity: 0.65;
+  --string-boy-opacity: 0.42;
+  --string-scribe-opacity: 0.18;
+}
+
+.poem-reader-humming.humming-mv-intrusion {
+  --wash-a: rgba(232, 196, 126, 0.16);
+  --wash-b: rgba(114, 148, 196, 0.12);
+  --beam-opacity: 0.58;
+  --string-boy-opacity: 0.44;
+  --string-scribe-opacity: 0.46;
+}
+
+.poem-reader-humming.humming-mv-escalation {
+  --wash-a: rgba(196, 72, 84, 0.19);
+  --wash-b: rgba(224, 176, 98, 0.15);
+  --beam-opacity: 0.78;
+  --string-boy-opacity: 0.58;
+  --string-scribe-opacity: 0.58;
+}
+
+/* Continuous Escalating Storm ("NO, NO, NO, I DON'T" -> "NOT KNOW WHERE TO END") */
+.poem-reader-humming.humming-mv-storm {
+  --wash-a: rgba(214, 52, 72, 0.34);
+  --wash-b: rgba(74, 140, 232, 0.28);
+  --beam-opacity: 0.92;
+  --string-boy-opacity: 0.84;
+  --string-scribe-opacity: 0.86;
+  --string-dash: none;
+  --dust-opacity: 0.82;
+}
+
+/* Deliberate stripping away when the poem questions its own metaphors */
+.poem-reader-humming.humming-mv-collapse {
+  --wash-a: rgba(120, 118, 132, 0.05);
+  --wash-b: rgba(96, 92, 106, 0.04);
+  --beam-opacity: 0.06;
+  --string-boy-opacity: 0.28;
+  --string-scribe-opacity: 0.24;
+  --string-dash: 6 10;
+  --dust-opacity: 0.12;
+}
+
+/* Emotional Reunion Climax — Strings heal into solid vivid light & warmth returns */
+.poem-reader-humming.humming-mv-reunion {
+  --wash-a: rgba(236, 196, 116, 0.22);
+  --wash-b: rgba(118, 168, 224, 0.18);
+  --beam-opacity: 0.86;
+  --string-boy-opacity: 0.72;
+  --string-scribe-opacity: 0.74;
+  --string-dash: none;
+  --dust-opacity: 0.72;
+}
+
+/* Quiet diamond hush for the ending */
+.poem-reader-humming.humming-mv-stillness {
+  --wash-a: rgba(238, 232, 220, 0.11);
+  --wash-b: rgba(217, 186, 128, 0.08);
+  --beam-opacity: 0.24;
+  --string-boy-opacity: 0.34;
+  --string-scribe-opacity: 0;
+  --string-dash: none;
+  --dust-opacity: 0.35;
+}
+
+/* ------------------------------------------------------------------
+   PROGRESS FILAMENT & NAVIGATION
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-progress {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(110, 158, 212, 0.85),
+    rgba(230, 202, 150, 0.95),
+    rgba(181, 84, 94, 0.85)
+  );
+  box-shadow: 0 0 12px rgba(230, 202, 150, 0.35);
+}
+
+.poem-reader-humming .humming-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+}
+
+.poem-reader-humming .realm-back {
+  color: var(--hum-ink-soft);
+  border-color: rgba(235, 228, 214, 0.2);
+  background: rgba(12, 13, 19, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.poem-reader-humming .realm-back:hover {
+  color: var(--hum-bg-deep);
+  background: var(--hum-ink);
+  border-color: var(--hum-ink);
+}
+
+/* ------------------------------------------------------------------
+   LIVING ATMOSPHERE & SVG STRINGS
+   ------------------------------------------------------------------ */
+
+.humming-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse at 50% 0%,
+      rgba(30, 27, 44, 0.55),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #0e0f17 0%, #0b0c12 52%, #090a0f 100%);
+}
+
+.humming-prism-wash {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  transition:
+    background 2.2s ease,
+    opacity 2s ease,
+    transform 2.4s ease;
+  will-change: transform, opacity;
+}
+
+.humming-prism-wash.wash-primary {
+  width: 56vw;
+  height: 56vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -16vw;
+  right: -14vw;
+  background: radial-gradient(circle, var(--wash-a), transparent 68%);
+  animation: hummingLightBreathe 16s ease-in-out infinite alternate;
+}
+
+.humming-prism-wash.wash-secondary {
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  bottom: -18vw;
+  left: -14vw;
+  background: radial-gradient(circle, var(--wash-b), transparent 68%);
+  animation: hummingLightBreathe 21s ease-in-out infinite alternate-reverse;
+}
+
+/* Subtle diagonal Tyndall stained-glass shaft */
+.humming-prism-beam {
+  position: absolute;
+  inset: -20%;
+  opacity: var(--beam-opacity);
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(110, 158, 212, 0.035) 44%,
+    rgba(230, 202, 150, 0.045) 50%,
+    rgba(181, 84, 94, 0.035) 56%,
+    transparent 66%
+  );
+  transition: opacity 2.2s ease;
+  animation: hummingBeamDrift 28s ease-in-out infinite alternate;
+}
+
+/* ------------------------------------------------------------------
+   CONTINUOUS 0 -> 1 STORM CRESCENDO BACKDROP, VIGNETTE & PEAK FLASHES
+   ------------------------------------------------------------------ */
+
+.humming-storm-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--storm, 0) * 0.95);
+  background:
+    radial-gradient(
+      ellipse 88% 72% at 14% 26%,
+      rgba(154, 24, 46, 0.72) 0%,
+      rgba(92, 12, 28, 0.32) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 80% 70% at 88% 76%,
+      rgba(48, 114, 224, 0.46) 0%,
+      rgba(196, 126, 38, 0.28) 44%,
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(46, 11, 20, 0.76) 0%,
+      rgba(28, 10, 20, 0.64) 50%,
+      rgba(40, 12, 24, 0.82) 100%
+    );
+  transition: opacity 0.22s linear;
+  will-change: opacity;
+}
+
+.humming-prism-storm-cycle {
+  position: absolute;
+  inset: -14%;
+  opacity: calc(max(0, (var(--storm, 0) - 0.32) * 1.38));
+  background:
+    conic-gradient(
+      from 40deg at 50% 48%,
+      rgba(198, 46, 68, 0.34),
+      rgba(238, 184, 72, 0.32),
+      rgba(74, 154, 238, 0.34),
+      rgba(98, 196, 148, 0.28),
+      rgba(176, 86, 212, 0.3),
+      rgba(198, 46, 68, 0.34)
+    );
+  filter: blur(76px);
+  mix-blend-mode: screen;
+  animation: hummingPrismSpin 9.5s linear infinite;
+  will-change: transform, filter, opacity;
+}
+
+@keyframes hummingPrismSpin {
+  0% {
+    transform: rotate(0deg) scale(1.04);
+    filter: blur(76px) hue-rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.12);
+    filter: blur(76px) hue-rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.04);
+    filter: blur(76px) hue-rotate(360deg);
+  }
+}
+
+.humming-storm-peak-swell {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--storm-peak, 0) * 0.62);
+  background:
+    radial-gradient(
+      ellipse 94% 66% at 50% 46%,
+      rgba(255, 244, 212, 0.24) 0%,
+      rgba(244, 194, 102, 0.22) 34%,
+      rgba(130, 184, 248, 0.16) 64%,
+      transparent 90%
+    );
+  mix-blend-mode: screen;
+  transition: opacity 0.28s ease-out;
+}
+
+.humming-storm-scrim {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--storm, 0) * 0.9);
+  background: radial-gradient(
+    ellipse 52% 96% at 50% 50%,
+    rgba(10, 8, 14, 0.66) 0%,
+    rgba(10, 8, 14, 0.34) 64%,
+    transparent 100%
+  );
+}
+
+.humming-storm-vignette {
+  position: absolute;
+  inset: -8%;
+  opacity: calc(var(--storm, 0) * 0.92);
+  background: radial-gradient(
+    ellipse 66% 64% at 50% 50%,
+    transparent 42%,
+    rgba(42, 4, 12, 0.56) 76%,
+    rgba(14, 2, 6, 0.92) 100%
+  );
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.poem-reader-humming[data-storm-tier="1"] .humming-storm-vignette {
+  animation: hummingHeartbeat 2.2s ease-in-out infinite;
+}
+
+.poem-reader-humming[data-storm-tier="2"] .humming-storm-vignette {
+  animation: hummingHeartbeat 1.65s ease-in-out infinite;
+}
+
+.poem-reader-humming[data-storm-tier="3"] .humming-storm-vignette {
+  animation: hummingHeartbeat 1.25s ease-in-out infinite;
+}
+
+.poem-reader-humming[data-storm-tier="4"] .humming-storm-vignette {
+  animation: hummingHeartbeat 0.98s ease-in-out infinite;
+}
+
+@keyframes hummingHeartbeat {
+  0%,
+  100% {
+    transform: scale(1.03);
+  }
+  18% {
+    transform: scale(0.955);
+  }
+  34% {
+    transform: scale(1.015);
+  }
+  50% {
+    transform: scale(0.968);
+  }
+}
+
+.humming-lightning-flash {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: hummingLightningSweep 0.94s cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.humming-lightning-flash.flash-crimson {
+  background: linear-gradient(
+    116deg,
+    transparent 24%,
+    rgba(232, 62, 82, 0.42) 45%,
+    rgba(255, 220, 190, 0.46) 50%,
+    rgba(232, 62, 82, 0.34) 55%,
+    transparent 74%
+  );
+}
+
+.humming-lightning-flash.flash-electric {
+  background: linear-gradient(
+    116deg,
+    transparent 22%,
+    rgba(96, 174, 255, 0.46) 44%,
+    rgba(246, 250, 255, 0.56) 50%,
+    rgba(218, 72, 96, 0.36) 56%,
+    transparent 76%
+  );
+}
+
+.humming-lightning-flash.flash-fracture {
+  background: linear-gradient(
+    68deg,
+    transparent 24%,
+    rgba(245, 238, 224, 0.48) 46%,
+    rgba(232, 74, 92, 0.44) 51%,
+    rgba(116, 174, 244, 0.34) 56%,
+    transparent 76%
+  );
+}
+
+.humming-lightning-flash.flash-gold {
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    rgba(246, 198, 102, 0.46) 44%,
+    rgba(255, 248, 224, 0.58) 50%,
+    rgba(246, 198, 102, 0.38) 56%,
+    transparent 76%
+  );
+}
+
+.humming-lightning-flash.flash-prism {
+  background: linear-gradient(
+    112deg,
+    transparent 16%,
+    rgba(104, 176, 255, 0.42) 34%,
+    rgba(128, 222, 172, 0.38) 43%,
+    rgba(255, 248, 228, 0.64) 50%,
+    rgba(248, 198, 96, 0.44) 57%,
+    rgba(236, 76, 98, 0.42) 66%,
+    transparent 84%
+  );
+}
+
+@keyframes hummingLightningSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-18%) skewX(-6deg);
+  }
+  16% {
+    opacity: 0.92;
+    transform: translateX(0%) skewX(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(16%) skewX(2deg);
+  }
+}
+
+@keyframes hummingLightBreathe {
+  from {
+    transform: translate(0, 0) scale(0.96);
+  }
+  to {
+    transform: translate(-2.5%, 2%) scale(1.08);
+  }
+}
+
+@keyframes hummingBeamDrift {
+  from {
+    transform: translateX(-3%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateX(3%) rotate(1.5deg);
+  }
+}
+
+.humming-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image: radial-gradient(
+    rgba(235, 228, 214, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Faint floating ink/light motes */
+.humming-dust {
+  position: absolute;
+  inset: 0;
+  opacity: var(--dust-opacity);
+  transition: opacity 2s ease;
+}
+
+.humming-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(235, 228, 214, 0.45);
+  box-shadow: 0 0 8px rgba(230, 202, 150, 0.35);
+  animation: hummingMoteFloat linear infinite;
+}
+
+.mote-1 { left: 9%; top: 22%; animation-duration: 24s; animation-delay: -2s; }
+.mote-2 { left: 88%; top: 18%; animation-duration: 29s; animation-delay: -9s; width: 2px; height: 2px; background: rgba(140, 184, 232, 0.5); }
+.mote-3 { left: 14%; top: 68%; animation-duration: 22s; animation-delay: -14s; }
+.mote-4 { left: 84%; top: 54%; animation-duration: 26s; animation-delay: -5s; background: rgba(230, 202, 150, 0.55); }
+.mote-5 { left: 6%; top: 88%; animation-duration: 31s; animation-delay: -18s; width: 2px; height: 2px; }
+.mote-6 { left: 92%; top: 78%; animation-duration: 25s; animation-delay: -11s; background: rgba(196, 108, 118, 0.45); }
+.mote-7 { left: 20%; top: 40%; animation-duration: 34s; animation-delay: -7s; width: 2px; height: 2px; }
+.mote-8 { left: 79%; top: 32%; animation-duration: 27s; animation-delay: -16s; }
+
+@keyframes hummingMoteFloat {
+  0% {
+    transform: translate(0, 14px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-18px, -110px);
+    opacity: 0;
+  }
+}
+
+/* Living Margin SVG Strings */
+.humming-strings-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.humming-svg-string {
+  fill: none;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--string-dash);
+  transition:
+    opacity 0.95s ease,
+    stroke 0.95s ease;
+}
+
+.humming-svg-string.string-boy {
+  stroke: rgba(235, 228, 214, 0.75);
+  opacity: var(--string-boy-opacity);
+  filter: drop-shadow(0 0 6px rgba(235, 228, 214, 0.25));
+}
+
+.humming-svg-string.string-scribe {
+  stroke: rgba(230, 202, 150, 0.85);
+  opacity: var(--string-scribe-opacity);
+  filter: drop-shadow(0 0 8px rgba(230, 202, 150, 0.35));
+}
+
+.humming-mv-other-strings .humming-svg-string.string-scribe {
+  stroke: rgba(140, 184, 232, 0.78);
+}
+
+.humming-mv-escalation .humming-svg-string.string-boy {
+  stroke: rgba(244, 236, 222, 0.9);
+}
+
+.humming-mv-escalation .humming-svg-string.string-scribe {
+  stroke: rgba(226, 134, 136, 0.88);
+}
+
+.humming-mv-reunion .humming-svg-string.string-boy {
+  stroke: rgba(248, 240, 224, 0.94);
+  stroke-width: 1.45;
+  filter: drop-shadow(0 0 11px rgba(244, 230, 198, 0.55));
+}
+
+.humming-mv-reunion .humming-svg-string.string-scribe {
+  stroke: rgba(238, 204, 132, 0.94);
+  stroke-width: 1.45;
+  filter: drop-shadow(0 0 12px rgba(238, 204, 132, 0.6));
+}
+
+.humming-svg-string.string-echo {
+  stroke-width: 1.05;
+  opacity: calc(var(--storm, 0) * 0.72);
+  transition: opacity 0.3s ease;
+}
+
+.humming-svg-string.string-boy-echo {
+  stroke: rgba(110, 186, 255, 0.92);
+  filter: drop-shadow(0 0 12px rgba(96, 176, 255, 0.75));
+}
+
+.humming-svg-string.string-scribe-echo {
+  stroke: rgba(242, 92, 108, 0.94);
+  filter: drop-shadow(0 0 12px rgba(242, 92, 108, 0.78));
+}
+
+.humming-mv-storm .humming-svg-string.string-boy {
+  stroke: rgba(255, 248, 234, 0.96);
+  stroke-width: calc(1.25px + var(--storm, 0) * 0.95px);
+  filter: drop-shadow(0 0 14px rgba(154, 204, 255, 0.68));
+}
+
+.humming-mv-storm .humming-svg-string.string-scribe {
+  stroke: rgba(252, 208, 126, 0.96);
+  stroke-width: calc(1.25px + var(--storm, 0) * 0.95px);
+  filter: drop-shadow(0 0 16px rgba(244, 132, 118, 0.74));
+}
+
+.poem-reader-humming[data-storm-tier="4"] .humming-svg-string.string-boy,
+.poem-reader-humming[data-storm-tier="4"] .humming-svg-string.string-scribe {
+  filter: drop-shadow(0 0 20px rgba(255, 242, 208, 0.92));
+}
+.humming-knot-glow {
+  fill: #f3ece0;
+  opacity: var(--knot-opacity);
+  filter: drop-shadow(0 0 10px rgba(140, 184, 232, 0.8));
+  transition: opacity 1.8s ease;
+}
+
+/* ------------------------------------------------------------------
+   FULL-BLEED INTERACTIVE HERO: OPTICAL PRISM & PLAYABLE STRINGS
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-hero {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  padding: 4.5rem 1.5rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Layer 1: Full-Bleed Atmospheric Cover Art Backdrop (eliminates empty void) */
+.humming-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.humming-hero.opening-awaken .humming-hero-backdrop {
+  opacity: 0.44;
+}
+
+.humming-hero.opening-story .humming-hero-backdrop,
+.humming-hero.opening-revealed .humming-hero-backdrop {
+  opacity: 0.58;
+}
+
+.humming-hero.is-vibrating .humming-hero-backdrop {
+  opacity: 0.66;
+}
+
+.humming-hero.is-holding .humming-hero-backdrop {
+  opacity: 0.78;
+}
+
+.humming-backdrop-photo {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.34);
+  filter: saturate(1.12) contrast(1.08) brightness(0.84) blur(1.2px);
+  will-change: transform;
+  transition: filter 1s ease;
+}
+
+.humming-hero.is-holding .humming-backdrop-photo {
+  filter: saturate(1.28) contrast(1.12) brightness(0.96) blur(0.6px);
+}
+
+.humming-backdrop-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    var(--hero-tint, rgba(235, 228, 214, 0.14)) 0%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transition: background 1s ease;
+}
+
+.humming-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 86% 74% at 50% 41%,
+      rgba(10, 11, 17, 0.88) 0%,
+      rgba(10, 11, 17, 0.62) 19%,
+      rgba(10, 11, 17, 0.14) 38%,
+      rgba(10, 11, 17, 0.52) 72%,
+      rgba(12, 13, 19, 0.95) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 13, 19, 0.58) 0%,
+      rgba(12, 13, 19, 0.08) 24%,
+      rgba(12, 13, 19, 0.22) 60%,
+      rgba(12, 13, 19, 0.92) 85%,
+      #0c0d13 100%
+    );
+}
+
+/* Layers 2 & 4: Full-Stage Interactive Canvas Layers */
+.humming-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.humming-hero-back-canvas {
+  z-index: 2;
+}
+
+.humming-hero-strings-canvas {
+  z-index: 5;
+}
+
+/* Layer 3: Commanding 3D Optical Prism Focal Window */
+.humming-prism-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0 0.5rem;
+}
+
+/* Rotating Translucent Crystal Halos Around the Prism */
+.humming-prism-halos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 1.4s ease,
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.humming-hero.opening-awaken .humming-prism-halos,
+.humming-hero.opening-story .humming-prism-halos,
+.humming-hero.opening-revealed .humming-prism-halos {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.humming-halo {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 228, 214, 0.14);
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.9s ease,
+    box-shadow 0.9s ease;
+}
+
+.humming-halo.halo-outer {
+  width: clamp(360px, 46vw, 560px);
+  height: clamp(360px, 46vw, 560px);
+  border-style: dashed;
+  border-color: rgba(235, 228, 214, 0.13);
+  animation: hummingHaloOrbit 46s linear infinite;
+}
+
+.humming-halo.halo-inner {
+  width: clamp(315px, 40vw, 485px);
+  height: clamp(315px, 40vw, 485px);
+  border-color: rgba(230, 202, 150, 0.18);
+  box-shadow: 0 0 42px var(--hero-tint, rgba(235, 228, 214, 0.1));
+  animation: hummingHaloOrbit 34s linear infinite reverse;
+}
+
+.humming-hero.is-holding .humming-halo.halo-outer {
+  border-color: var(--hero-stroke, #f3ece0);
+  box-shadow: 0 0 60px var(--hero-glow, rgba(235, 228, 214, 0.45));
+  animation-duration: 14s;
+}
+
+.humming-hero.is-holding .humming-halo.halo-inner {
+  border-color: var(--hero-stroke, #f3ece0);
+  animation-duration: 10s;
+}
+
+@keyframes hummingHaloOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3D Perspective Prism Object */
+.humming-prism-object {
+  position: relative;
+  width: clamp(290px, 36vw, 430px);
+  height: clamp(285px, 35vw, 422px);
+  cursor: pointer;
+  will-change: transform;
+  transform-style: preserve-3d;
+  outline: none;
+}
+
+.humming-prism-object:focus-visible {
+  outline: 1px dashed rgba(230, 202, 150, 0.75);
+  outline-offset: 12px;
+}
+
+/* Faceted Prism Glass Silhouette */
+.humming-prism-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  clip-path: polygon(
+    50% 1%,
+    89% 14%,
+    99% 52%,
+    85% 89%,
+    50% 99%,
+    15% 89%,
+    1% 52%,
+    11% 14%
+  );
+  opacity: 0;
+  transform: scale(0.86);
+  filter: drop-shadow(0 24px 56px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 38px var(--hero-glow, rgba(235, 228, 214, 0.26)));
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s ease;
+}
+
+.humming-hero.opening-awaken .humming-prism-frame,
+.humming-hero.opening-story .humming-prism-frame,
+.humming-hero.opening-revealed .humming-prism-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.humming-hero.is-holding .humming-prism-frame {
+  filter: drop-shadow(0 26px 64px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 64px var(--hero-glow, rgba(236, 201, 126, 0.72)));
+}
+
+.humming-prism-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+  transform: scale(1.09);
+  filter: contrast(1.08) saturate(1.1) brightness(1.04);
+  will-change: transform;
+  transition: filter 0.8s ease;
+}
+
+.humming-hero.is-vibrating .humming-prism-photo,
+.humming-hero.is-holding .humming-prism-photo {
+  filter: contrast(1.14) saturate(1.24) brightness(1.12);
+}
+
+.humming-prism-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--hero-tint, rgba(235, 228, 214, 0.14)),
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  transition: background 0.9s ease;
+  pointer-events: none;
+}
+
+.humming-prism-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 46%,
+    rgba(12, 13, 19, 0.42) 84%,
+    rgba(12, 13, 19, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+/* Live Cursor-Tracking Specular Crystal Sheen */
+.humming-prism-sheen {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.humming-prism-edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(140, 190, 240, 0.28) 0%,
+    transparent 24%,
+    transparent 76%,
+    rgba(236, 201, 126, 0.3) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Animated Crystal Wireframe Edges (traces itself during awakening) */
+.humming-prism-wireframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.humming-prism-wireframe .wire-outer,
+.humming-prism-wireframe .wire-inner {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.humming-prism-wireframe .wire-outer {
+  stroke: var(--hero-stroke, #f3ece0);
+  stroke-width: 1.15;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 720;
+  stroke-dashoffset: 720;
+  filter: drop-shadow(0 0 8px var(--hero-glow, rgba(235, 228, 214, 0.45)));
+  transition:
+    stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.8s ease,
+    stroke-opacity 0.8s ease;
+}
+
+.humming-prism-wireframe .wire-inner {
+  stroke: rgba(235, 228, 214, 0.22);
+  stroke-width: 0.7;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.humming-hero.opening-awaken .wire-outer,
+.humming-hero.opening-story .wire-outer,
+.humming-hero.opening-revealed .wire-outer,
+.humming-hero.opening-awaken .wire-inner,
+.humming-hero.opening-story .wire-inner,
+.humming-hero.opening-revealed .wire-inner {
+  stroke-dashoffset: 0;
+}
+
+.humming-hero.is-holding .wire-outer {
+  stroke-opacity: 0.92;
+}
+
+/* Layer 5: Title, Controls & Whispered Line Overlay */
+.humming-hero-overlay {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.humming-hero.opening-story .humming-hero-overlay,
+.humming-hero.opening-revealed .humming-hero-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Handwritten Cue + Sound Toggle Row */
+.humming-hero-controls {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem 1.15rem;
+}
+
+.humming-pluck-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 0.35rem 0.65rem;
+  background: transparent;
+  color: var(--hum-ink);
+  font-family: "Reenie Beanie", cursive;
+  font-size: 1.46rem;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  transform: rotate(-1.2deg);
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.humming-pluck-cue:hover {
+  color: var(--hum-scribe);
+  transform: translateY(-2px) rotate(-1.2deg);
+}
+
+.humming-pluck-cue:focus-visible {
+  outline: 1px dashed rgba(230, 202, 150, 0.75);
+  outline-offset: 5px;
+}
+
+.humming-cue-line {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transition: width 0.35s ease;
+}
+
+.humming-pluck-cue:hover .humming-cue-line {
+  width: 40px;
+}
+
+.humming-cue-arrow {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+}
+
+/* Sleek Optional Cathedral Hum Audio Toggle */
+.humming-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 214, 0.24);
+  background: rgba(12, 13, 19, 0.56);
+  backdrop-filter: blur(8px);
+  color: var(--hum-ink-soft);
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.humming-sound-toggle:hover {
+  color: var(--hum-ink);
+  border-color: rgba(230, 202, 150, 0.55);
+}
+
+.humming-sound-toggle.is-on {
+  color: #f6e2b6;
+  border-color: rgba(236, 201, 126, 0.7);
+  background: rgba(236, 201, 126, 0.14);
+  box-shadow: 0 0 18px rgba(236, 201, 126, 0.26);
+}
+
+.humming-sound-toggle .sound-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.humming-skip-btn,
+.humming-replay-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 214, 0.16);
+  background: rgba(12, 13, 19, 0.44);
+  backdrop-filter: blur(8px);
+  color: var(--hum-ink-faint);
+  font-family: "Inter", sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.humming-skip-btn:hover,
+.humming-replay-btn:hover {
+  color: var(--hum-ink);
+  border-color: rgba(235, 228, 214, 0.4);
+}
+
+.humming-hero-whisper {
+  margin: 0 0 0.25rem;
+  min-height: 2.1rem;
+  max-width: 520px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: clamp(1.22rem, 1.9vw, 1.44rem);
+  color: var(--hum-ink);
+  letter-spacing: 0.025em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  animation: hummingBeatReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    color 0.5s ease,
+    font-size 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* During the 6-beat film opening, the story line takes center stage */
+.humming-hero-whisper.is-story-stage {
+  font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+  letter-spacing: 0.02em;
+  color: #f5eee0;
+  text-shadow:
+    0 0 26px var(--hero-glow, rgba(238, 230, 214, 0.4)),
+    0 4px 20px rgba(0, 0, 0, 0.78);
+}
+
+.humming-hero-whisper.is-climax {
+  color: #f8e6bd;
+  letter-spacing: 0.075em;
+  text-shadow: 0 0 22px rgba(248, 226, 176, 0.45);
+}
+
+/* Minimal 6-beat sequence dots leading into the diamond climax */
+.humming-beat-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.3rem 0 0.1rem;
+}
+
+.humming-beat-dot {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(235, 228, 214, 0.24);
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.humming-beat-dot.is-diamond {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.humming-beat-dot:hover {
+  background: rgba(235, 228, 214, 0.65);
+}
+
+.humming-beat-dot.is-active {
+  background: var(--hero-stroke, #f3ece0);
+  box-shadow: 0 0 10px var(--hero-glow, rgba(235, 228, 214, 0.65));
+  transform: scale(1.35);
+}
+
+.humming-beat-dot.is-diamond.is-active {
+  transform: rotate(45deg) scale(1.35);
+}
+@keyframes hummingBeatReveal {
+  from {
+    opacity: 0.15;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.humming-hero.is-vibrating .humming-hero-whisper,
+.humming-hero.is-holding .humming-hero-whisper {
+  color: var(--hum-ink);
+}
+
+/* Title with subtle chromatic prism resonance */
+.poem-reader-humming .humming-title {
+  position: relative;
+  display: inline-block;
+  margin: 0.1rem 0 0.55rem;
+  color: var(--hum-ink);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.3rem, 8.5vw, 5.8rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-shadow: 0 6px 36px rgba(0, 0, 0, 0.72);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poem-reader-humming .humming-title.is-veiled {
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.poem-reader-humming .humming-title.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  color: #fbf4e4;
+  text-shadow:
+    0 0 34px rgba(248, 226, 176, 0.32),
+    0 6px 36px rgba(0, 0, 0, 0.72);
+}
+
+.poem-reader-humming .humming-title::before,
+.poem-reader-humming .humming-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.55s ease;
+}
+
+.poem-reader-humming .humming-title::before {
+  color: rgba(126, 182, 236, 0.42);
+  transform: translate(0, 0);
+}
+
+.poem-reader-humming .humming-title::after {
+  color: rgba(226, 134, 130, 0.36);
+  transform: translate(0, 0);
+}
+
+.poem-reader-humming .humming-title.humming-title-resonating::before {
+  opacity: 0.85;
+  transform: translate(-3px, -1px);
+}
+
+.poem-reader-humming .humming-title.humming-title-resonating::after {
+  opacity: 0.85;
+  transform: translate(3px, 1px);
+}
+
+.poem-reader-humming .humming-title.humming-title-climax {
+  color: #fbf4e4;
+  text-shadow:
+    0 0 34px rgba(248, 226, 176, 0.36),
+    0 6px 36px rgba(0, 0, 0, 0.72);
+}
+.poem-reader-humming .humming-meta {
+  color: var(--hum-ink-faint);
+  margin-top: 0.65rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.9s ease 0.35s,
+    transform 0.9s ease 0.35s;
+}
+
+.poem-reader-humming .humming-meta.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poem-reader-humming .humming-meta .meta-dot {
+  color: var(--hum-gold);
+}
+
+.poem-reader-humming .humming-rule {
+  width: 96px;
+  height: 1px;
+  margin: 1.4rem auto 0.6rem;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.5s;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 158, 212, 0.5),
+    rgba(230, 202, 150, 0.85),
+    rgba(181, 84, 94, 0.5),
+    transparent
+  );
+}
+
+.poem-reader-humming .humming-rule.is-visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   POEM BODY — READABLE, INTIMATE, EVOLVING TYPOGRAPHY
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-article {
+  position: relative;
+  z-index: 3;
+  max-width: 740px;
+  margin: 2.6rem auto 0;
+  padding: 0 clamp(1.25rem, 5vw, 2.6rem);
+}
+
+.poem-reader-humming .humming-stanza {
+  margin-bottom: 2.65rem;
+}
+
+.poem-reader-humming .humming-line {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.14rem, 1.48vw, 1.32rem);
+  line-height: 1.82;
+  letter-spacing: 0.012em;
+  color: var(--hum-ink);
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    color 0.6s ease,
+    letter-spacing 0.6s ease,
+    text-shadow 0.6s ease;
+}
+
+/* Subtle Movement Dividers */
+.humming-movement-divider {
+  display: flex;
+  justify-content: center;
+  margin: 3.4rem 0 2.8rem;
+}
+
+.humming-divider-thread {
+  width: min(160px, 38%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(230, 202, 150, 0.36),
+    transparent
+  );
+}
+
+/* "the Helvetica bold turned into Times smooth" */
+.humming-helvetica-bold {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+  color: #f6f0e4;
+}
+
+.humming-times-smooth {
+  font-family: "Cormorant Garamond", "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: var(--hum-scribe);
+}
+
+/* Stretched Silent Ellipsis Pauses */
+.poem-reader-humming .humming-line.line-ellipsis {
+  text-align: center;
+  color: var(--hum-ink-faint);
+  letter-spacing: 0.24em;
+  margin: 2.2rem 0;
+  overflow: hidden;
+  max-width: 100%;
+  word-break: break-all;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+/* Author's Voice Rubric (preserved verbatim, styled like an editorial folio note) */
+.poem-reader-humming .humming-stanza-rubric {
+  margin: 4.2rem auto 2.8rem;
+  padding: 1rem 1.4rem;
+  max-width: 440px;
+  text-align: center;
+  border-top: 1px solid rgba(235, 228, 214, 0.14);
+  border-bottom: 1px solid rgba(235, 228, 214, 0.14);
+}
+
+.poem-reader-humming .humming-line.speaker-rubric {
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--hum-ink-faint);
+}
+
+/* ------------------------------------------------------------------
+   THE EVENT: TWO-VOICE LITERARY PLAYSCRIPT (BOY vs. MYSTERY SCRIBE)
+   ------------------------------------------------------------------ */
+
+.humming-intrusion-threshold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.6rem 0 2.8rem;
+}
+
+.humming-intrusion-threshold .threshold-line {
+  height: 1px;
+  flex: 1;
+  max-width: 150px;
+}
+
+.humming-intrusion-threshold .threshold-line.left {
+  background: linear-gradient(90deg, transparent, rgba(235, 228, 214, 0.35));
+}
+
+.humming-intrusion-threshold .threshold-line.right {
+  background: linear-gradient(90deg, rgba(230, 202, 150, 0.55), transparent);
+}
+
+.humming-intrusion-threshold .threshold-prism {
+  color: var(--hum-scribe);
+  font-size: 0.9rem;
+  text-shadow: 0 0 14px rgba(230, 202, 150, 0.65);
+}
+
+.poem-reader-humming .humming-line.speaker-boy {
+  color: var(--hum-ink);
+  padding-right: clamp(0rem, 3vw, 2.2rem);
+}
+
+.poem-reader-humming .humming-line.speaker-scribe {
+  margin-left: clamp(1.35rem, 6vw, 4.2rem);
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--hum-scribe-line);
+  color: var(--hum-scribe);
+  font-style: italic;
+  text-shadow: 0 0 26px rgba(230, 202, 150, 0.14);
+}
+
+.poem-reader-humming .humming-line.speaker-turn {
+  margin-top: 0.78rem;
+}
+
+.poem-reader-humming .humming-line.line-intrusion-first {
+  font-size: clamp(1.26rem, 1.75vw, 1.52rem);
+  letter-spacing: 0.025em;
+  color: #f3dba7;
+  text-shadow: 0 0 22px rgba(230, 202, 150, 0.34);
+}
+
+/* Escalation — ALL-CAPS intensity with subtle prism chromatic split */
+.poem-reader-humming .humming-line.line-loud {
+  letter-spacing: 0.042em;
+  font-weight: 500;
+  color: #f7f1e6;
+  text-shadow:
+    -1px 0 rgba(120, 178, 232, 0.28),
+    1px 0 rgba(214, 92, 102, 0.28);
+}
+
+.poem-reader-humming .humming-line.speaker-scribe.line-loud {
+  color: #f6ddb0;
+  border-left-color: rgba(226, 134, 136, 0.52);
+  text-shadow:
+    -1px 0 rgba(232, 196, 122, 0.28),
+    1px 0 rgba(214, 92, 102, 0.34);
+}
+
+.poem-reader-humming .humming-stanza-storm {
+  position: relative;
+}
+
+.poem-reader-humming .humming-stanza-storm .humming-line.line-loud {
+  font-size: calc(
+    clamp(1.14rem, 1.48vw, 1.32rem) * (1 + var(--stanza-storm, 0) * 0.085)
+  );
+  letter-spacing: calc(0.042em + var(--stanza-storm, 0) * 0.022em);
+  color: #fffbf2;
+  text-shadow:
+    calc(-1px - var(--stanza-storm, 0) * 1.4px) 0
+      rgba(104, 182, 255, calc(0.28 + var(--stanza-storm, 0) * 0.32)),
+    calc(1px + var(--stanza-storm, 0) * 1.4px) 0
+      rgba(238, 76, 94, calc(0.3 + var(--stanza-storm, 0) * 0.34)),
+    0 0 calc(10px + var(--stanza-storm, 0) * 18px)
+      rgba(252, 224, 168, calc(0.14 + var(--stanza-storm, 0) * 0.28));
+}
+
+.poem-reader-humming .humming-stanza-storm .humming-line.speaker-scribe {
+  border-left-width: calc(1px + var(--stanza-storm, 0) * 1.4px);
+  border-left-color: rgba(
+    244,
+    148,
+    116,
+    calc(0.45 + var(--stanza-storm, 0) * 0.45)
+  );
+  color: #fbe3b2;
+}
+
+.poem-reader-humming .humming-line.line-peak-crimson,
+.poem-reader-humming .humming-line.line-peak-electric,
+.poem-reader-humming .humming-line.line-peak-fracture,
+.poem-reader-humming .humming-line.line-peak-gold,
+.poem-reader-humming .humming-line.line-peak-prism {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.poem-reader-humming .humming-line.line-peak-prism {
+  text-shadow:
+    -2px 0 rgba(108, 188, 255, 0.65),
+    2px 0 rgba(242, 86, 106, 0.62),
+    0 0 28px rgba(255, 240, 198, 0.52);
+}
+
+.poem-reader-humming .humming-stanza-fracture .humming-line.speaker-scribe {
+  border-left-style: dashed;
+  border-left-color: rgba(242, 102, 118, 0.78);
+}
+
+/* Collapse — Raw stripped-back typography when metaphors break down */
+.poem-reader-humming .humming-stanza-mv-collapse .humming-line.line-loud {
+  text-shadow: none;
+  letter-spacing: 0.03em;
+}
+
+.poem-reader-humming .humming-stanza-mv-collapse .humming-line.speaker-scribe {
+  border-left-color: rgba(235, 228, 214, 0.16);
+  text-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   THE SINGLE-WORD WEAVE ("It" / Could / "All" / Be / "True" / At / "Once")
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-stanza-weave {
+  margin: 4rem auto 4.2rem;
+  max-width: 340px;
+}
+
+.poem-reader-humming .humming-stanza-weave .humming-line {
+  font-size: clamp(1.3rem, 1.8vw, 1.56rem);
+  line-height: 2.15;
+  margin-top: 0;
+  border-left: 0;
+  padding: 0;
+  margin-left: 0;
+}
+
+.poem-reader-humming .humming-stanza-weave .humming-line.speaker-scribe {
+  text-align: right;
+  padding-right: 1.5rem;
+}
+
+.poem-reader-humming .humming-stanza-weave .humming-line.speaker-boy {
+  text-align: left;
+  padding-left: 1.5rem;
+}
+
+/* ------------------------------------------------------------------
+   THE ENDING — QUIET RESTRAINT & SPACE FOR "Your humming."
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-stanza-finale {
+  margin: 5.5rem auto 3.5rem;
+  padding: 2.6rem 0 2rem;
+  text-align: center;
+}
+
+.poem-reader-humming .humming-stanza-finale .humming-line {
+  margin-left: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-left: 0;
+  text-align: center;
+  line-height: 2.35;
+}
+
+.poem-reader-humming .humming-stanza-finale .humming-line.speaker-turn {
+  margin-top: 0.9rem;
+}
+
+.poem-reader-humming .humming-line.line-finale-last {
+  margin-top: 2.1rem;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: #f5efe3;
+  text-shadow: 0 0 28px rgba(235, 228, 214, 0.24);
+}
+
+.humming-finale-pulse {
+  width: min(260px, 68vw);
+  margin: 2.2rem auto 0;
+  opacity: 0.7;
+}
+
+.humming-finale-svg {
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+
+.humming-finale-wave {
+  fill: none;
+  stroke: rgba(230, 202, 150, 0.68);
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 8px rgba(230, 202, 150, 0.35));
+  transform-origin: center;
+  animation: hummingFinalBreath 6.5s ease-in-out infinite;
+}
+
+@keyframes hummingFinalBreath {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.45);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleY(1.15);
+  }
+}
+
+/* ------------------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------------------ */
+
+.poem-reader-humming .humming-end {
+  padding: 2.5rem 1.5rem 7rem;
+}
+
+.poem-reader-humming .humming-end-flourish {
+  color: var(--hum-gold);
+  opacity: 0.72;
+}
+
+.poem-reader-humming .humming-end-note {
+  color: var(--hum-ink-faint);
+}
+
+.poem-reader-humming .humming-end-back {
+  color: var(--hum-ink-soft);
+  border-color: rgba(235, 228, 214, 0.26);
+}
+
+.poem-reader-humming .humming-end-back:hover {
+  background: var(--hum-ink);
+  color: var(--hum-bg-deep);
+  border-color: var(--hum-ink);
+}
+
+.humming-floating-sound {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 214, 0.22);
+  background: rgba(12, 13, 19, 0.62);
+  backdrop-filter: blur(10px);
+  color: var(--hum-ink-soft);
+  font-family: "Inter", sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.62;
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.humming-floating-sound:hover {
+  opacity: 1;
+  color: var(--hum-ink);
+  border-color: rgba(230, 202, 150, 0.55);
+}
+
+.humming-floating-sound.is-on {
+  opacity: 0.92;
+  color: #f8e4b6;
+  border-color: rgba(236, 201, 126, 0.72);
+  background: rgba(34, 24, 16, 0.72);
+  box-shadow: 0 0 20px rgba(236, 201, 126, 0.26);
+}
+
+/* ------------------------------------------------------------------
+   RESPONSIVE — TABLET & MOBILE
+   ------------------------------------------------------------------ */
+
+@media (max-width: 820px) {
+  .humming-strings-svg {
+    opacity: 0.5;
+  }
+
+  .poem-reader-humming .humming-line.speaker-scribe {
+    margin-left: 1.35rem;
+    padding-left: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .poem-reader-humming .humming-hero {
+    min-height: 94svh;
+    padding: 4.1rem 1rem 1.8rem;
+  }
+
+  .humming-prism-object {
+    width: min(275px, 76vw);
+    height: min(270px, 74vw);
+  }
+
+  .humming-halo.halo-outer {
+    width: min(335px, 92vw);
+    height: min(335px, 92vw);
+  }
+
+  .humming-halo.halo-inner {
+    width: min(302px, 84vw);
+    height: min(302px, 84vw);
+  }
+
+  .humming-pluck-cue {
+    font-size: 1.26rem;
+  }
+
+  .humming-hero-whisper {
+    font-size: 0.98rem;
+    padding: 0 0.75rem;
+  }
+
+  .poem-reader-humming .humming-title {
+    font-size: clamp(2.8rem, 14vw, 4.2rem);
+  }
+
+  .poem-reader-humming .humming-rule {
+    margin: 1.1rem auto 0.4rem;
+  }
+
+  .poem-reader-humming .humming-article {
+    margin-top: 1.6rem;
+  }
+
+  .poem-reader-humming .humming-article {
+    padding: 0 1.25rem;
+  }
+
+  .poem-reader-humming .humming-line {
+    font-size: 1.08rem;
+    line-height: 1.78;
+  }
+
+  .poem-reader-humming .humming-line.speaker-boy {
+    padding-right: 0;
+  }
+
+  .poem-reader-humming .humming-line.speaker-scribe {
+    margin-left: 0.9rem;
+    padding-left: 0.85rem;
+  }
+
+  .poem-reader-humming .humming-stanza-weave {
+    max-width: 240px;
+  }
+
+  .poem-reader-humming .humming-stanza-finale {
+    margin: 4rem auto 2.5rem;
+    padding: 1.8rem 0 1.4rem;
+  }
+
+  /* Keep side strings strictly outside text column on narrow phones */
+  .humming-strings-svg {
+    transform: scaleX(1.1);
+    transform-origin: center;
+    opacity: 0.28;
+  }
+}
+
+@media (max-width: 380px) {
+  .poem-reader-humming .humming-article {
+    padding: 0 1rem;
+  }
+
+  .poem-reader-humming .humming-line {
+    font-size: 1.02rem;
+  }
+
+  .poem-reader-humming .humming-line.speaker-scribe {
+    margin-left: 0.65rem;
+    padding-left: 0.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   REDUCED MOTION — STILL ETHEREAL, ZERO MOTION
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .humming-prism-wash,
+  .humming-prism-beam,
+  .humming-mote,
+  .humming-halo,
+  .humming-hero-whisper,
+  .humming-finale-wave,
+  .humming-prism-storm-cycle,
+  .humming-storm-vignette,
+  .humming-lightning-flash {
+    animation: none !important;
+  }
+
+  .humming-lightning-flash {
+    display: none !important;
+  }
+
+  .humming-prism-wash,
+  .humming-prism-beam,
+  .humming-svg-string,
+  .humming-hero-backdrop,
+  .humming-prism-halos,
+  .humming-hero-overlay,
+  .humming-prism-wireframe .wire-outer,
+  .humming-prism-wireframe .wire-inner,
+  .humming-prism-frame,
+  .humming-prism-photo,
+  .humming-title::before,
+  .humming-title::after,
+  .humming-pluck-cue,
+  .humming-cue-line {
+    transition: none !important;
+  }
+
+  .humming-hero-backdrop {
+    opacity: 0.56;
+  }
+
+  .humming-prism-halos,
+  .humming-hero-overlay,
+  .poem-reader-humming .humming-title,
+  .poem-reader-humming .humming-meta,
+  .poem-reader-humming .humming-rule,
+  .humming-prism-frame {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .humming-prism-wireframe .wire-outer,
+  .humming-prism-wireframe .wire-inner {
+    stroke-dashoffset: 0;
+  }
+
+  .humming-mote {
+    opacity: 0.35;
+  }
+}
