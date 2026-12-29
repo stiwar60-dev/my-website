@@ -5,7 +5,7 @@
 // Enhanced with themed hover-preview flashcards, scroll-reveal theatricality,
 // and notebook-style margin identities.
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import type { Poem } from "../../lib/poetry";
 import "./poetry.css";
@@ -53,9 +53,17 @@ const CARD_DURATION = 1600; // ms each flashcard stays on screen
 // ------------------------------------------------------------------
 // AI-GENERATED SUMMARIES
 // ------------------------------------------------------------------
-const POEM_SUMMARIES: Record<string, string> = {
+const POEM_SUMMARIES: Record<string, ReactNode> = {
   gross: "A vulnerability laid bare, where love defies the stars and finds a natural, albeit 'grossly' sweet, home in the heart of a friend. It explores the obscene beauty of being fully seen and chosen, even in one's most fragile states.",
-  humming: "A long meditation on strings, stained glass, and the fables we invent about other people—until the Mystery Scribe walks directly into the poem and forces both voices to confront whether any metaphor can ever hold a whole human being.",
+  humming: (
+    <>
+      The boy from <em>Yes, However, No</em> returns to a world that sounds
+      different now. Strangers become fables, memories change color, and truths
+      once held close begin to fracture beneath his hands. Somewhere between
+      what was lived, what was written, and what can never quite be known,
+      something continues to hum.
+    </>
+  ),
 };
 
 // Roman numerals for the notebook identity

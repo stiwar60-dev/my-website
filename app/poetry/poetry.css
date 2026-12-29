@@ -425,6 +425,14 @@
   color: var(--ink-soft);
 }
 
+.preview-text em {
+  font-style: normal;
+}
+
+.theme-humming .preview-text em {
+  color: rgba(246, 232, 206, 0.98);
+}
+
 .preview-footer {
   display: flex;
   justify-content: space-between;
