@@ -156,10 +156,37 @@ const SPECTRAL_BANDS: { rgb: [number, number, number]; offset: number; width: nu
    PURE WEB AUDIO CATHEDRAL "HUM" SYNTHESIZER (ZERO EXTERNAL ASSETS)
    ------------------------------------------------------------------ */
 
+const AMBIENT_HUE_FREQS: Record<PrismHue, [number, number, number]> = {
+  dusk: [73.42, 146.83, 220.0],      // D2, D3, A3 (open cathedral D5)
+  white: [73.42, 146.83, 220.0],     // D2, D3, A3
+  blue: [65.41, 130.81, 196.0],      // C2, C3, G3 (spacious C5)
+  gold: [73.42, 146.83, 185.0],      // D2, D3, F#3 (warm D major)
+  maroon: [61.74, 123.47, 185.0],    // B1, B2, F#3 (melancholic Bm)
+  red: [61.74, 123.47, 185.0],       // B1, B2, F#3
+  marks: [69.3, 138.59, 207.65],     // C#2, C#3, G#3
+  split: [65.41, 130.81, 196.0],     // C2, C3, G3
+  crimson: [61.74, 123.47, 174.61],  // B1, B2, F3 (tense dusk)
+  storm: [73.42, 110.0, 146.83],     // D2, A2, D3 (deep storm anchor)
+  ash: [65.41, 130.81, 196.0],       // C2, C3, G3 (quiet aftermath)
+  reunion: [73.42, 146.83, 220.0],   // D2, D3, A3 (warm resolution)
+  diamond: [73.42, 146.83, 220.0],   // D2, D3, A3
+};
+
 class HummingAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private reverbIn: GainNode | null = null;
+  private ambientNodes: {
+    oscSub: OscillatorNode;
+    oscRoot: OscillatorNode;
+    oscFifth: OscillatorNode;
+    oscWarm: OscillatorNode;
+    lfoFilter: OscillatorNode;
+    lfoAmp: OscillatorNode;
+    filter: BiquadFilterNode;
+    gain: GainNode;
+  } | null = null;
+  private currentAmbientHue: PrismHue = "dusk";
   private droneNodes: {
     oscA: OscillatorNode;
     oscB: OscillatorNode;
@@ -250,7 +277,9 @@ class HummingAudioEngine {
         this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
         this.masterGain.gain.setTargetAtTime(0.28, ctx.currentTime, 0.06);
       }
+      this.startAmbientHum(this.currentAmbientHue);
     } else {
+      this.stopAmbientHum();
       this.stopDrone();
       this.stopStormDrone();
       if (this.ctx && this.masterGain) {
@@ -258,6 +287,139 @@ class HummingAudioEngine {
         this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
       }
     }
+  }
+
+  startAmbientHum(hue: PrismHue = "dusk") {
+    this.currentAmbientHue = hue;
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || !this.reverbIn) return;
+
+    if (this.ambientNodes) {
+      this.setAmbientHue(hue);
+      return;
+    }
+
+    const now = ctx.currentTime;
+    const [subF, rootF, fifthF] = AMBIENT_HUE_FREQS[hue] ?? AMBIENT_HUE_FREQS.dusk;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.145, now + 1.4);
+
+    // Slow breathing volume modulation so the hum feels organic and alive
+    const ampBreath = ctx.createGain();
+    ampBreath.gain.setValueAtTime(1.0, now);
+    const lfoAmp = ctx.createOscillator();
+    lfoAmp.type = "sine";
+    lfoAmp.frequency.setValueAtTime(0.09, now); // ~11s breath cycle
+    const lfoAmpDepth = ctx.createGain();
+    lfoAmpDepth.gain.setValueAtTime(0.22, now);
+    lfoAmp.connect(lfoAmpDepth);
+    lfoAmpDepth.connect(ampBreath.gain);
+
+    // Velvet lowpass filter with slow harmonic swell
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(460, now);
+    filter.Q.value = 0.85;
+
+    const lfoFilter = ctx.createOscillator();
+    lfoFilter.type = "sine";
+    lfoFilter.frequency.setValueAtTime(0.13, now); // ~7.7s shimmer cycle
+    const lfoFilterDepth = ctx.createGain();
+    lfoFilterDepth.gain.setValueAtTime(185, now);
+    lfoFilter.connect(lfoFilterDepth);
+    lfoFilterDepth.connect(filter.frequency);
+
+    const oscSub = ctx.createOscillator();
+    oscSub.type = "sine";
+    oscSub.frequency.setValueAtTime(subF, now);
+
+    const oscRoot = ctx.createOscillator();
+    oscRoot.type = "triangle";
+    oscRoot.frequency.setValueAtTime(rootF, now);
+
+    // Slightly detuned twin for warm bowed-string chorus shimmer
+    const oscWarm = ctx.createOscillator();
+    oscWarm.type = "sine";
+    oscWarm.frequency.setValueAtTime(rootF * 1.003, now);
+
+    const oscFifth = ctx.createOscillator();
+    oscFifth.type = "sine";
+    oscFifth.frequency.setValueAtTime(fifthF, now);
+
+    const subGain = ctx.createGain();
+    subGain.gain.value = 0.42;
+    const rootGain = ctx.createGain();
+    rootGain.gain.value = 0.34;
+    const warmGain = ctx.createGain();
+    warmGain.gain.value = 0.28;
+    const fifthGain = ctx.createGain();
+    fifthGain.gain.value = 0.22;
+
+    oscSub.connect(subGain).connect(filter);
+    oscRoot.connect(rootGain).connect(filter);
+    oscWarm.connect(warmGain).connect(filter);
+    oscFifth.connect(fifthGain).connect(filter);
+
+    filter.connect(ampBreath);
+    ampBreath.connect(gain);
+    gain.connect(this.masterGain);
+    gain.connect(this.reverbIn);
+
+    oscSub.start(now);
+    oscRoot.start(now);
+    oscWarm.start(now);
+    oscFifth.start(now);
+    lfoFilter.start(now);
+    lfoAmp.start(now);
+
+    this.ambientNodes = {
+      oscSub,
+      oscRoot,
+      oscFifth,
+      oscWarm,
+      lfoFilter,
+      lfoAmp,
+      filter,
+      gain,
+    };
+  }
+
+  setAmbientHue(hue: PrismHue) {
+    this.currentAmbientHue = hue;
+    if (!this.ambientNodes || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const [subF, rootF, fifthF] = AMBIENT_HUE_FREQS[hue] ?? AMBIENT_HUE_FREQS.dusk;
+    const { oscSub, oscRoot, oscWarm, oscFifth } = this.ambientNodes;
+    oscSub.frequency.setTargetAtTime(subF, now, 1.35);
+    oscRoot.frequency.setTargetAtTime(rootF, now, 1.35);
+    oscWarm.frequency.setTargetAtTime(rootF * 1.003, now, 1.35);
+    oscFifth.frequency.setTargetAtTime(fifthF, now, 1.35);
+  }
+
+  stopAmbientHum() {
+    if (!this.ambientNodes || !this.ctx) return;
+    const { oscSub, oscRoot, oscFifth, oscWarm, lfoFilter, lfoAmp, gain } =
+      this.ambientNodes;
+    const now = this.ctx.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+    const stopAt = now + 0.62;
+    try {
+      oscSub.stop(stopAt);
+      oscRoot.stop(stopAt);
+      oscWarm.stop(stopAt);
+      oscFifth.stop(stopAt);
+      lfoFilter.stop(stopAt);
+      lfoAmp.stop(stopAt);
+    } catch {
+      // already stopped
+    }
+    this.ambientNodes = null;
   }
 
   pluck(freq: number, intensity = 0.7) {
@@ -474,6 +636,7 @@ class HummingAudioEngine {
   }
 
   dispose() {
+    this.stopAmbientHum();
     this.stopDrone();
     this.stopStormDrone();
     if (this.ctx) {
@@ -2121,6 +2284,11 @@ export default function HummingClient({ poem }: { poem: Poem }) {
       }
     };
   }, [reducedMotion]);
+
+  // Glide the continuous ambient cathedral hum smoothly as the poem's prism hue shifts
+  useEffect(() => {
+    audioRef.current?.setAmbientHue(activeHue);
+  }, [activeHue]);
 
   // Single IntersectionObserver to anchor movements and hues directly to the text
   useEffect(() => {
