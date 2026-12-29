@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import "./curiosity/curiosity.css";
 import type { Metadata } from "next";
 import {
@@ -96,6 +97,7 @@ export default function RootLayout({
         className={`${caveat.variable} ${courierPrime.variable}`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
