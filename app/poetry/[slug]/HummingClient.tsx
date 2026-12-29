@@ -1,4 +1,6 @@
 "use client";
+import PoemResponses from "../../components/PoemResponses";
+
 
 import {
   useCallback,
@@ -2781,6 +2783,7 @@ export default function HummingClient({ poem }: { poem: Poem }) {
           </div>
         ))}
       </article>
+      <PoemResponses slug="humming" accent="#a78bfa" />
 
       {/* Quiet Restraint Footer */}
       <footer className="poem-end humming-end">

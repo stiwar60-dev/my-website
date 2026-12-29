@@ -1,4 +1,6 @@
 "use client";
+import PoemResponses from "../../components/PoemResponses";
+
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -437,6 +439,7 @@ function StandardPoemClient({
           </div>
         ))}
       </article>
+      <PoemResponses slug={poem.slug} />
 
       <footer className="poem-end">
         <div className="end-flourish">❦</div>
