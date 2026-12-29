@@ -105,9 +105,10 @@ function PoemHoverPreview({ poem, active }: { poem: Poem; active: boolean }) {
 // ------------------------------------------------------------------
 // SCROLL REVEAL CARD COMPONENT
 // ------------------------------------------------------------------
-function ScrollRevealPoemCard({ poem, index, onHover }: { 
+function ScrollRevealPoemCard({ poem, index, isHovered, onHover }: { 
   poem: Poem; 
   index: number; 
+  isHovered: boolean;
   onHover: (slug: string | null) => void 
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -171,6 +172,8 @@ function ScrollRevealPoemCard({ poem, index, onHover }: {
           </span>
         </div>
       </Link>
+
+      <PoemHoverPreview poem={poem} active={isHovered} />
     </div>
   );
 }
@@ -273,6 +276,7 @@ export default function PoetryClient({
             key={poem.slug} 
             poem={poem} 
             index={i} 
+            isHovered={hoveredPoem === poem.slug}
             onHover={setHoveredPoem} 
           />
         ))}
@@ -299,15 +303,6 @@ export default function PoetryClient({
             </div>
           </div>
         </div>
-
-        {/* Themed Hover Preview Flashcard (Global) */}
-        {POEMS.map(poem => (
-          <PoemHoverPreview 
-            key={poem.slug}
-            poem={poem} 
-            active={hoveredPoem === poem.slug} 
-          />
-        ))}
       </main>
 
       {/* FOOTER */}

@@ -263,6 +263,10 @@
   transform: translateY(0);
 }
 
+.poem-card-wrapper:hover {
+  z-index: 20;
+}
+
 /* Notebook Margin Identity */
 .poem-margin-id {
   flex-shrink: 0;
@@ -363,7 +367,7 @@
 .poem-hover-preview {
   position: absolute;
   top: 50%;
-  right: -260px;
+  right: -272px;
   transform: translateY(-50%);
   width: 240px;
   pointer-events: none;
@@ -381,13 +385,13 @@
 .preview-card-stack {
   position: relative;
   width: 100%;
-  height: 300px;
+  min-height: 290px;
 }
 
 .preview-main-card {
   position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 290px;
   background: white;
   padding: 1.5rem;
   border-radius: 12px;
